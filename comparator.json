@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "J0CompleteGLV.cross_product_5m_block_and_complete_add",
+    "J0CompleteGLV.complete_3isogeny_tripling_and_doubling_j0",
+    "J0CompleteGLV.complete_tau_map_and_horner_eval",
+    "J0CompleteGLV.glv_hexagonal_linf_covering_radius",
+    "J0CompleteGLV.libsecp256k1_split_lambda_certified",
+    "J0CompleteGLV.eisenstein_tau_naf_w2_sharp_minimax",
+    "J0CompleteGLV.eisenstein_tau_naf_w3_existence_and_bound",
+    "J0CompleteGLV.twreg_constant_time_fixed_length",
+    "J0CompleteGLV.j0_curves_certified_parameters",
+    "J0CompleteGLV.imaginary_toom3_and_cyclotomic_cubing"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

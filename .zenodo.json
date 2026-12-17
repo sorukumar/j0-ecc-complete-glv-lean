@@ -1,0 +1,27 @@
+{
+  "title": "Complete j=0 Elliptic-Curve Arithmetic, Sharp GLV Hexagonal Geometry, and Eisenstein tau-NAF / TWREG Bounds (Lean 4 Formalization)",
+  "description": "Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving ten unconditional theorems on complete j = 0 elliptic-curve arithmetic, sharp GLV hexagonal lattice geometry, Eisenstein tau-NAF and constant-time TWREG scalar recoding, kernel-checked curve primality, and pairing-friendly extension-field arithmetic in relation to Diego F. Aranha and Paulo L. Barreto (IACR ePrint 2026/2667). Specifically: (1) Aranha–Barreto's 5M cross-product block and complete 11M/10M Renes–Costello–Batina addition against Mathlib's WeierstrassCurve.Projective.Point; (2) complete 2S+3M 3-isogeny, 4S+6M tripling, and 4M+4S doubling on all j = 0 curves; (3) complete omega and tau = 1 - omega maps and Horner base-3 Algorithm 1; (4) original universal hexagonal l_inf GLV covering radius floor((x+y)/2) and exact tightness; (5) original zero-overflow certification of libsecp256k1's 384-bit Babai split plus hexagonal bounds on secp256k1, BLS12-381, Pallas, and Vesta; (6) original width-2 Eisenstein tau-NAF sharp minimax bound 3^(L-1) < 4N and supremum 1 + log_3 4; (7) width-3 tau-NAF existence/uniqueness (ePrint 2026/2667 Sec. 4) with original analytic length bound and lower-bound family > log_3 N + 2.71; (8) constant-time TWREG recoding (ePrint 2026/2667 Sec. 7) with original contraction theorem certifying 54 + 1 digits across all four curves; (9) kernel-checked Pocklington and one-step GLV-ECPP Nat.Prime proofs for secp256k1_p, secp256k1_r, and bls12_381_r, non-cube -b checks, and projective lam * G = omega(G) on secp256k1; and (10) imaginary Toom-3 matrix inversion/recovery and cyclotomic cubing (ePrint 2026/2667 Secs. 6.1, 7) with a formal counterexample establishing necessity of the cubic Phi_6-norm condition.",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "Kumar, Saurabh",
+      "orcid": "0009-0004-7944-3492"
+    }
+  ],
+  "keywords": [
+    "Elliptic Curve Cryptography",
+    "Complete Addition Formulas",
+    "GLV Endomorphism",
+    "Eisenstein Integers",
+    "tau-NAF",
+    "secp256k1",
+    "BLS12-381",
+    "Pallas and Vesta",
+    "Toom-Cook",
+    "Cyclotomic Cubing",
+    "Lean 4",
+    "Formal Verification",
+    "Mathlib"
+  ]
+}

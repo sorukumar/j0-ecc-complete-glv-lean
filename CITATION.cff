@@ -1,0 +1,53 @@
+cff-version: 1.2.0
+message: "If you use this formalization or paper, please cite it using the metadata below."
+title: "Complete j=0 Elliptic-Curve Arithmetic, Sharp GLV Hexagonal Geometry, and Eisenstein tau-NAF / TWREG Bounds (Lean 4 Formalization)"
+type: software
+version: "v1.0.0"
+date-released: 2026-12-16
+authors:
+  - family-names: Kumar
+    given-names: Saurabh
+    orcid: "https://orcid.org/0009-0004-7944-3492"
+repository-code: "https://github.com/sorukumar/j0-ecc-complete-glv-lean"
+url: "https://sorukumar.com/"
+license: Apache-2.0
+abstract: >-
+  Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving ten unconditional
+  theorems on complete j = 0 elliptic-curve arithmetic, GLV hexagonal lattice geometry,
+  Eisenstein tau-NAF / TWREG scalar recoding, certified curve primality, and pairing-friendly
+  extension-field arithmetic in relation to Aranha and Barreto (IACR ePrint 2026/2667).
+  Specifically: (1) formalization of Aranha–Barreto's 5M cross-product block over arbitrary
+  commutative rings and completeness of the resulting 11M homogeneous and 10M mixed short
+  Weierstrass addition formulas (Renes–Costello–Batina) on curves without rational 2-torsion;
+  (2) completeness and exact group-law equality of the 2S+3M 3-isogeny psi_b, 4S+6M tripling,
+  and 4M+4S doubling on all j = 0 curves y^2 = x^3 + b (b != 0, char(K) != 2, 3);
+  (3) completeness of the CM endomorphism omega and tau = theta o psi_b = 1 - omega plus
+  correctness of Horner base-3 Algorithm 1; (4) original universal hexagonal l_inf GLV covering
+  radius floor((x+y)/2) <= sqrt(r/3) and unconditional exact tightness for all integers x, y > 0;
+  (5) original zero-overflow certification of libsecp256k1's 384-bit fixed-point Babai split
+  for all 0 <= k < r_secp, contrast with hexagonal splitting, and certified bounds on BLS12-381,
+  Pallas, and Vesta (saturating sqrt(r/3) within 10^-25); (6) original width-2 Eisenstein
+  tau-NAF existence, uniqueness, strict sharp length bound 3^(L-1) < 4N, and exact supremum
+  1 + log_3 4; (7) width-3 Eisenstein tau-NAF bijection/termination (ePrint 2026/2667 Sec. 4)
+  with original analytic length bound and explicit lower-bound family exceeding log_3 N + 2.71;
+  (8) constant-time TWREG base-tau^3 recoding (ePrint 2026/2667 Sec. 7) with original
+  contraction theorem and unconditional 54 + 1 fixed-length certification across secp256k1,
+  BLS12-381, Pallas, and Vesta; (9) kernel-checked Pocklington and one-step 128-bit GLV-ECPP
+  Nat.Prime proofs for secp256k1_p, secp256k1_r, and bls12_381_r, non-cube -b checks on 4
+  curves, and projective lam * G = omega(G) on secp256k1; and (10) imaginary Toom-3 matrix
+  inversion/recovery and cyclotomic cubing (ePrint 2026/2667 Secs. 6.1, 7) with an explicit
+  counterexample proving necessity of the cubic Phi_6-norm condition.
+keywords:
+  - Elliptic Curve Cryptography
+  - Complete Addition Formulas
+  - GLV Endomorphism
+  - Eisenstein Integers
+  - tau-NAF
+  - secp256k1
+  - BLS12-381
+  - Pallas and Vesta
+  - Toom-Cook
+  - Cyclotomic Cubing
+  - Lean 4
+  - Formal Verification
+  - Mathlib

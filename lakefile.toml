@@ -1,0 +1,26 @@
+name = "j0_ecc_complete_glv"
+defaultTargets = ["Challenge", "Solution", "J0CompleteGLV"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "J0CompleteGLV"
+globs = ["J0CompleteGLV.+"]
+
+[[lean_lib]]
+name = "Challenge"
+globs = ["Challenge"]
+[lean_lib.leanOptions]
+warn.sorry = false
+
+[[lean_lib]]
+name = "Solution"
+globs = ["Solution"]
