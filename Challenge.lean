@@ -14,15 +14,18 @@ public import Mathlib.Data.Matrix.Mul
 /-!
 # Complete j=0 Elliptic-Curve Arithmetic, Sharp GLV Hexagonal Geometry & Eisenstein τ-NAF / TWREG Bounds
 
-Ten unconditional theorems on Aranha–Barreto (IACR ePrint 2026/2667) and original sharp bounds:
-1–3: 5M cross-product block & complete 11M/10M addition; complete `j = 0` 3-isogeny, tripling &
-doubling; complete `ω`, `τ = θ ∘ ψ_b = 1 - ω` & Horner base-3 Algorithm 1.
-4–5: Universal hexagonal `ℓ_∞` GLV covering radius `(x + y)/2` & exact tightness; zero-overflow
-`libsecp256k1` split & hexagonal bounds on `secp256k1`, `BLS12-381`, `Pallas`, `Vesta`.
-6–8: Sharp minimax `1 + log_3 4` width-2 `τ`-NAF; width-3 `τ`-NAF bijection, termination & bounds;
-constant-time `TWREG` contraction & guaranteed `54 + 1` fixed length on all four curves.
-9–10: Machine-checked primality, non-cube `-b` & projective `secp256k1` CM endomorphism; imaginary
-Toom-3 matrix inverse/recovery & cyclotomic cubing with `Φ_6`-norm necessity. -/
+Ten theorems adapting/formalizing Aranha–Barreto (IACR ePrint 2026/2667) and Renes–Costello–Batina
+(EUROCRYPT 2016) together with lattice, recoding, primality, and algebraic results:
+1–3: 5M cross-product block & algebraically complete addition formulas; complete `j = 0`
+3-isogeny, tripling & doubling; complete `ω`, `τ = θ ∘ ψ_b = 1 - ω` & Horner base-3 Algorithm 1.
+4–5: Hexagonal `ℓ_∞` GLV bound `⌊(x + y)/2⌋` under both eigenvalue congruences & tightness;
+Lean certification of `libsecp256k1` split (crediting Wuille et al.) & 4-curve hexagonal bounds.
+6–8: Width-2 `τ`-NAF bound `3^(L-1) < 4N` & supremum `1 + log_3 4`; width-3 `τ`-NAF bijection,
+analytic bound & lower-bound family (`> 2.71`); deterministic `TWREG` contraction (`3 ∤ α.1`) &
+`54 + 1` fixed-step guarantee on 4 curves.
+9–10: Kernel-checked `Nat.Prime` (`secp256k1_p/r`, `bls12_381_r`), modular `-b` non-cubicity
+checks (conditional on primality for BLS12-381/Pallas/Vesta), & projective `secp256k1` CM
+endomorphism; Toom-3 inverse/recovery & cyclotomic coefficient identity + `ℤ` counterexample. -/
 @[expose] public section
 open scoped WeierstrassCurve.Projective
 namespace J0CompleteGLV
@@ -131,7 +134,7 @@ def toom3Mul {R : Type*} [CommRing R] (ii half : R) (a b : Fin 3 → R) : Fin 5 
   let eb : Fin 5 → R := ![b 0, b 0 + b 1 + b 2, b 0 - b 1 + b 2, b 0 + ii * b 1 - b 2, b 2]
   (toom3InterpMat ii half).mulVec (fun j => ea j * eb j)
 
-/-- **Theorem 1.** Aranha–Barreto 5M cross-product block and complete 11M/10M short Weierstrass addition. -/
+/-- **Theorem 1.** Aranha–Barreto 5M cross-product block and algebraically complete homogeneous/mixed short Weierstrass addition. -/
 theorem cross_product_5m_block_and_complete_add :
     (∀ (R : Type) [CommRing R] (A B C D E F : R),
       crossBlock5M A B C D E F = ![A * B - C * D, E * D + F * B, C * F + A * E]) ∧
@@ -150,7 +153,7 @@ theorem cross_product_5m_block_and_complete_add :
             WeierstrassCurve.Projective.Point.mk (show (shortW a b).NonsingularLift ⟦P⟧ from hP) +
             WeierstrassCurve.Projective.Point.mk (show (shortW a b).NonsingularLift ⟦![x2, y2, 1]⟧ from hQ))) := by sorry
 
-/-- **Theorem 2.** Complete 2S+3M 3-isogeny, 4S+6M tripling, and 4M+4S doubling on all `j = 0` curves. -/
+/-- **Theorem 2.** Complete `j = 0` 3-isogeny, tripling, and doubling formulas on all `y^2 = x^3 + b` (`b ≠ 0`). -/
 theorem complete_3isogeny_tripling_and_doubling_j0
     {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (b : K) (hb : b ≠ 0) :
     (∀ (P : Fin 3 → K) (_ : (shortW 0 b).Nonsingular P), let Q := psi3Iso b P
@@ -185,7 +188,7 @@ theorem complete_tau_map_and_horner_eval
       (∀ (ℓ : ℕ) (d : ℕ → ℤ × ℤ) (P : (shortW 0 b).Point),
         hornerTauEval τ d ℓ P = ∑ i ∈ Finset.range ℓ, (τ^[i]) (eisenAct τ (d i) P)) := by sorry
 
-/-- **Theorem 4.** Universal hexagonal `ℓ_∞` GLV covering radius `(x + y)/2` and exact tightness. -/
+/-- **Theorem 4.** Hexagonal `ℓ_∞` GLV covering radius `⌊(x + y)/2⌋` and tightness (under `x - yλ ≡ 0`, `λ^2 + λ + 1 ≡ 0 mod r`). -/
 theorem glv_hexagonal_linf_covering_radius {x y lam : ℤ} (hx : 0 < x) (hy : 0 < y)
     (hxy : x - y * lam ≡ 0 [ZMOD x ^ 2 + x * y + y ^ 2])
     (hlam : lam ^ 2 + lam + 1 ≡ 0 [ZMOD x ^ 2 + x * y + y ^ 2]) :
@@ -194,7 +197,7 @@ theorem glv_hexagonal_linf_covering_radius {x y lam : ℤ} (hx : 0 < x) (hy : 0 
     (∀ k : ℤ, ∃ k1 k2 : ℤ, k ≡ k1 + k2 * lam [ZMOD r] ∧ max |k1| |k2| ≤ (x + y) / 2) ∧
     (∃ k : ℤ, ∀ k1 k2 : ℤ, k ≡ k1 + k2 * lam [ZMOD r] → (x + y) / 2 ≤ max |k1| |k2|) := by sorry
 
-/-- **Theorem 5.** Certified zero-overflow `libsecp256k1` split and hexagonal bounds on 4 `j = 0` curves. -/
+/-- **Theorem 5.** Lean certification of `libsecp256k1` fixed-point split and hexagonal bounds on 4 `j = 0` curves. -/
 theorem libsecp256k1_split_lambda_certified :
     (∀ k : ℤ, 0 ≤ k → k < (secp256k1_r : ℤ) → let (k1, k2) := libsecpSplit k
       k ≡ k1 + k2 * (secp256k1_lam : ℤ) [ZMOD (secp256k1_r : ℤ)] ∧
@@ -239,7 +242,7 @@ theorem eisenstein_tau_naf_w3_existence_and_bound :
       ∃ ds, isTauNAF 3 eisenC3 ds ∧ eisenEval ds = βm ∧ ds.length = 6 * m + 1 ∧
         (271 : ℝ) / 100 < (ds.length : ℝ) - Real.log (eisenNorm βm : ℝ) / Real.log 3) := by sorry
 
-/-- **Theorem 8.** Constant-time `TWREG` base-`τ^3` recoding contraction and guaranteed `54 + 1` length on 4 curves. -/
+/-- **Theorem 8.** Deterministic `TWREG` base-`τ^3` recoding contraction (`3 ∤ α.1`) and guaranteed `54 + 1` steps on 4 curves. -/
 theorem twreg_constant_time_fixed_length :
     eisenDReg.length = 36 ∧ eisenDReg.Nodup ∧ (∀ d ∈ eisenDReg, eisenNorm d ≤ 19) ∧
     (∀ a b : ℤ, ¬(3 ∣ a) → ∃ d1 d2 : ℤ × ℤ, d1 ∈ eisenDReg ∧ d2 ∈ eisenDReg ∧ d1 ≠ d2 ∧
@@ -254,7 +257,7 @@ theorem twreg_constant_time_fixed_length :
     (∀ r ∈ [secp256k1_r, bls12_381_r, pallas_r, vesta_r], ∀ α : ℤ × ℤ,
       ¬(3 ∣ α.1) → eisenNorm α ≤ (r : ℤ) → twregState 54 α ∈ eisenUnits) := by sorry
 
-/-- **Theorem 9.** Machine-checked `Nat.Prime`, non-cube `-b`, CM `β`/`λ`, and projective `λ • G = ω(G)` on `secp256k1`. -/
+/-- **Theorem 9.** Kernel `Nat.Prime` (`secp256k1_p/r`, `bls12_381_r`), modular `-b` non-cubicity checks, CM `β`/`λ`, and projective `λ • G = ω(G)`. -/
 theorem j0_curves_certified_parameters :
     Nat.Prime secp256k1_p ∧ Nat.Prime secp256k1_r ∧ Nat.Prime bls12_381_r ∧
     secp256k1_p % 3 = 1 ∧ (secp256k1_p - 7) ^ ((secp256k1_p - 1) / 3) % secp256k1_p ≠ 1 ∧
@@ -273,7 +276,7 @@ theorem j0_curves_certified_parameters :
     vesta_p % 3 = 1 ∧ (vesta_p - 5) ^ ((vesta_p - 1) / 3) % vesta_p ≠ 1 ∧
     (vesta_beta ^ 2 + vesta_beta + 1) % vesta_p = 0 ∧ (vesta_lam ^ 2 + vesta_lam + 1) % vesta_r = 0 := by sorry
 
-/-- **Theorem 10.** Imaginary Toom-3 matrix inverse/recovery and cyclotomic cubing (with `Φ_6`-norm necessity). -/
+/-- **Theorem 10.** Imaginary Toom-3 matrix inverse/recovery and cyclotomic coefficient cubing (with `ℤ` counterexample to 3-equation implication). -/
 theorem imaginary_toom3_and_cyclotomic_cubing :
     (∀ (R : Type) [CommRing R] (ii half : R), ii ^ 2 = -1 → 2 * half = 1 →
       toom3EvalMat ii * toom3InterpMat ii half = 1 ∧ toom3InterpMat ii half * toom3EvalMat ii = 1 ∧

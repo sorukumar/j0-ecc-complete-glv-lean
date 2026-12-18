@@ -2,76 +2,76 @@
 version: "v0.4"
 
 project:
-  name: "Complete j=0 Elliptic-Curve Arithmetic, Sharp GLV Hexagonal Geometry, and Eisenstein tau-NAF / TWREG Bounds"
+  name: "Complete j=0 Elliptic-Curve Arithmetic, Hexagonal GLV Geometry, and Eisenstein tau-NAF / TWREG Bounds"
   description: >-
     Complete, sorry-free Lean 4 (v4.35.0 + Mathlib) formalization proving ten
-    unconditional theorems on constant-time, exception-free j = 0
-    elliptic-curve arithmetic, sharp GLV hexagonal lattice geometry, Eisenstein
-    tau-NAF and TWREG scalar recoding, kernel-checked curve primality, and
-    pairing-friendly extension-field arithmetic for production curve libraries
-    (libsecp256k1, RELIC, BLS12-381, Pallas/Vesta) in relation to Aranha and
-    Barreto (IACR ePrint 2026/2667). Of the ten compared theorems, three formalize results from
-    ePrint 2026/2667 and classical prior formulas (Theorems 1–3), three combine
-    results from ePrint 2026/2667 with original analytic bounds, certifications,
-    or formal necessity clarifications (Theorems 7, 8, and 10), and four are
-    original theorems (Theorems 4, 5, 6, and 9).
-    Formalizations of ePrint 2026/2667 and prior complete formulas (3 theorems):
-    (1) `cross_product_5m_block_and_complete_add`: formalizes Aranha–Barreto's
-    5M cross-product block (ePrint 2026/2667 §2) over arbitrary commutative
-    rings and completeness of the resulting 11M homogeneous and 10M mixed
-    Renes–Costello–Batina short Weierstrass addition formulas against Mathlib's
-    `WeierstrassCurve.Projective.Point` over any field K (char(K) != 2, 3) on
-    curves without rational 2-torsion;
-    (2) `complete_3isogeny_tripling_and_doubling_j0`: formalizes Aranha–Barreto's
-    2S+3M 3-isogeny psi_b and 4S+6M complete tripling (ePrint 2026/2667 §3)
-    together with 4M+4S complete doubling (Costello–Lange–Naehrig / EFD) against
-    Mathlib's `WeierstrassCurve.Projective.Point` on all j = 0 curves
-    y^2 = x^3 + b (b != 0, char(K) != 2, 3) with no restriction on p mod 3 or
-    2-torsion;
-    (3) `complete_tau_map_and_horner_eval`: formalizes the complete endomorphisms
-    omega and tau = theta o psi_b = 1 - omega and exact correctness of Horner
-    base-3 Algorithm 1 (ePrint 2026/2667 §§3–4).
-    Mixed theorems combining ePrint 2026/2667 with original bounds, certifications,
-    or formal clarifications (3 theorems):
+    theorems on complete j = 0 elliptic-curve arithmetic, hexagonal GLV
+    lattice geometry, Eisenstein tau-NAF and TWREG scalar recoding,
+    kernel-checked curve parameters and primality, and pairing-friendly
+    extension-field arithmetic in relation to Aranha and Barreto (IACR ePrint
+    2026/2667) and prior literature (Renes-Costello-Batina, Costello-Lange-Naehrig,
+    Heuberger-Krenn, libsecp256k1). Because this mixed formalization adapts and
+    extends published formulas and recoding constructions alongside new bounds
+    and certificates, the registry origin is source-based. Priority relative to
+    earlier literature is marked unknown where the literature comparison does not
+    establish it.
+    Formalizations and adaptations of published results:
+    (1) `cross_product_5m_block_and_complete_add`: adapts Aranha-Barreto's 5M
+    cross-product block (ePrint 2026/2667 §2) and Renes-Costello-Batina's
+    complete short Weierstrass addition law into algebraically correct
+    homogeneous and mixed addition formulas (`completeAdd5M`,
+    `completeMixedAdd5M`) verified against `WeierstrassCurve.Projective.Point`
+    for char(K) != 2, 3 and curves without rational 2-torsion (the Lean
+    definitions write out the six direct cross terms and do not formalize
+    11M/10M optimized multiplication schedules);
+    (2) `complete_3isogeny_tripling_and_doubling_j0`: formalizes Aranha-Barreto's
+    3-isogeny psi_b, tripling, and complete doubling on all j = 0 curves
+    y^2 = x^3 + b (b != 0, char(K) != 2, 3);
+    (3) `complete_tau_map_and_horner_eval`: formalizes complete omega,
+    tau = theta o psi_b = 1 - omega, and Horner base-3 Algorithm 1 (ePrint
+    2026/2667 §§3-4).
+    Mixed theorems (formalizing ePrint 2026/2667 + new bounds/clarifications):
     (7) `eisenstein_tau_naf_w3_existence_and_bound`: formalizes ePrint 2026/2667
     §4's 18-element U-invariant width-3 digit set C_3, bijection modulo tau^3,
-    and width-3 tau-NAF existence/uniqueness, together with an original analytic
-    worst-case length upper bound L < log_3 N(alpha) + 1 - 2 log_3(1 - sqrt(7)/(3 sqrt(3) - 1))
-    (integer corollary 3^(L-1) < 8 N(alpha)) and an explicit infinite family
-    achieving L - log_3 N > 2.71;
+    and width-3 tau-NAF existence/uniqueness, together with an analytic length
+    upper bound L < log_3 N(alpha) + 1 - 2 log_3(1 - sqrt(7)/(3 sqrt(3) - 1))
+    (3^(L-1) < 8 N(alpha)) and a lower-bound family exceeding log_3 N + 2.71
+    (gap remains; optimality is not established);
     (8) `twreg_constant_time_fixed_length`: formalizes ePrint 2026/2667 §7's
     36-element regular base-tau^3 digit set D_reg and deterministic TWREG
-    recoding, together with an original geometric contraction theorem proving
-    unconditionally that 54 regular base-tau^3 digits plus 1 top unit suffice
-    for every scalar with N(alpha) <= r across all four curves (secp256k1,
-    BLS12-381, Pallas, and Vesta);
+    recoding under the nondivisibility condition 3 ∤ alpha.1, together with a
+    contraction proof certifying 54 regular steps plus 1 top unit for all
+    alpha with 3 ∤ alpha.1 and N(alpha) <= r on secp256k1, BLS12-381, Pallas,
+    and Vesta (constant-time hardware execution is not formalized; `twregDigit`
+    uses first-match list search);
     (10) `imaginary_toom3_and_cyclotomic_cubing`: formalizes ePrint 2026/2667
-    §6.1's imaginary Toom-3 evaluation/interpolation matrices and degree-<3
-    multiplication recovery, and formalizes §7's cyclotomic cubing identity in
-    R[s]/(s^3 - z) under the three unitary-torus equations together with the
-    cubic Phi_6-norm equation A^3 + z B^3 + z^2 C^3 - 3 z A B C = 1, plus an
-    original counterexample ((A, B, C, z) = (-1, 0, 0, 1) over Z with conj = id)
-    showing the cubic norm condition is strictly necessary.
-    Original theorems (4 theorems):
-    (4) `glv_hexagonal_linf_covering_radius`: proves the universal hexagonal
-    identity 4r - 3(x+y)^2 = (x-y)^2, constructive hexagonal l_inf GLV splitting
-    max(|k1|, |k2|) <= floor((x+y)/2), and unconditional exact tightness for all
-    positive integers x, y > 0;
-    (5) `libsecp256k1_split_lambda_certified`: certifies zero 128-bit overflow
-    for libsecp256k1's exact 384-bit fixed-point Babai split across all
-    0 <= k < secp256k1_r (|k1| <= floor((a1+a2)/2) < 0.635386 * 2^128,
-    |k2| <= floor(a2/2) < 0.540607 * 2^128), contrasts it with hexagonal l_inf
-    splitting, and certifies exact hexagonal bounds on BLS12-381, Pallas, and
-    Vesta (including saturation of sqrt(r/3) within 10^-25 on Pallas and Vesta);
-    (6) `eisenstein_tau_naf_w2_sharp_minimax`: proves existence, uniqueness,
-    the strict sharp bound 3^(L-1) < 4 N(alpha), and exact supremum sharpness
-    L(alpha_m) - log_3 N(alpha_m) -> 1 + log_3 4 for width-2 Eisenstein tau-NAF;
-    (9) `j0_curves_certified_parameters`: provides pure-kernel (zero native_decide)
-    Pocklington primality proofs for secp256k1_r and bls12_381_r, an original
-    one-step 128-bit GLV-ECPP proof of Nat.Prime secp256k1_p, proof of
-    forall x : ZMod secp256k1_p, x^3 + 7 != 0, exact projective
-    secp256k1_lam * G = omega(G) and secp256k1_r * G = 0, and non-cube -b and
-    CM beta/lambda checks across secp256k1, BLS12-381, Pallas, and Vesta.
+    §6.1's imaginary Toom-3 matrix inverse/recovery, formalizes §7's cyclotomic
+    coefficient cubing identity for an arbitrary ring endomorphism `conj` given
+    the three coefficient equations together with `A^3 + z B^3 + z^2 C^3 - 3 z A B C = 1`,
+    and proves via `(A, B, C, z) = (-1, 0, 0, 1)` over Z (with `conj = id`) that
+    the three equations alone do not imply the cubing identity.
+    Additional theorems (4, 5, 6, 9):
+    (4) `glv_hexagonal_linf_covering_radius`: proves for integers x, y > 0 with
+    r = x^2 + xy + y^2 and both congruences x - y*lam ≡ 0 (mod r) and
+    lam^2 + lam + 1 ≡ 0 (mod r) that any k admits a split with
+    max(|k1|, |k2|) <= floor((x+y)/2) and an extremal k attains this lower
+    bound;
+    (5) `libsecp256k1_split_lambda_certified`: certifies in Lean `libsecp256k1`'s
+    existing 384-bit fixed-point split (crediting Wuille et al.'s existing
+    < 2^128 mathematical argument separately) with refined upper bounds
+    |k1| < 0.635386 * 2^128 and |k2| < 0.540607 * 2^128, compares those
+    certified upper bounds against hexagonal splitting (~14.9% lower certified
+    upper bound), and proves hexagonal bounds on BLS12-381, Pallas, and Vesta;
+    (6) `eisenstein_tau_naf_w2_sharp_minimax`: proves width-2 Eisenstein
+    tau-NAF uniqueness, 3^(L-1) < 4 N(alpha), and supremum 1 + log_3 4 (priority
+    relative to Heuberger-Krenn expansion theory unknown);
+    (9) `j0_curves_certified_parameters`: provides pure-kernel Pocklington
+    Nat.Prime proofs for secp256k1_r and bls12_381_r, one-step 128-bit GLV-ECPP
+    Nat.Prime proof for secp256k1_p, x^3 + 7 != 0 mod secp256k1_p, projective
+    secp256k1_lam * G = omega(G) and secp256k1_r * G = 0, plus modular
+    exponentiation checks `(p - b)^((p - 1)/3) % p != 1` and beta/lambda checks
+    across secp256k1, BLS12-381, Pallas, and Vesta (non-cubeness in ZMod p for
+    BLS12-381, Pallas, and Vesta is conditional on separate proofs of primality).
   authors:
     - "Saurabh Kumar"
   responsible_maintainers:
@@ -79,29 +79,6 @@ project:
   license: "Apache-2.0"
 
 sources:
-  - title: "Complete j=0 Elliptic-Curve Arithmetic, Sharp GLV Hexagonal Geometry, and Eisenstein tau-NAF / TWREG Bounds (original proofs and Lean 4 formalization)"
-    authors:
-      - "Saurabh Kumar"
-    type: "original-proof"
-    relationship: "other"
-    note: >-
-      Author ORCID: 0009-0004-7944-3492 (GitHub: sorukumar). First presentation
-      and machine-checked Lean 4 proof of the original results in this
-      submission: universal hexagonal l_inf GLV covering radius floor((x+y)/2)
-      and unconditional exact tightness for all x, y > 0 (Theorem 4); certified
-      zero-overflow analysis of libsecp256k1's 384-bit fixed-point Babai split
-      and four-curve hexagonal bounds with Pallas/Vesta sqrt(r/3) saturation
-      (Theorem 5); width-2 Eisenstein tau-NAF strict bound 3^(L-1) < 4 N and
-      exact minimax supremum 1 + log_3 4 (Theorem 6); width-3 analytic worst-case
-      length bound and explicit lower-bound family exceeding log_3 N + 2.71
-      (Theorem 7, final two conjuncts); geometric TWREG contraction theorem and
-      unconditional 54 + 1 fixed-length certification across secp256k1,
-      BLS12-381, Pallas, and Vesta (Theorem 8, final three conjuncts); pure-kernel
-      Pocklington and one-step 128-bit GLV-ECPP primality proof of secp256k1_p
-      and projective lam * G = omega(G) (Theorem 9); and the formal counterexample
-      establishing necessity of the cubic Phi_6-norm condition in cyclotomic
-      cubing (Theorem 10, final conjunct).
-    author_endorsement: "participated"
   - title: "Faster complete formulas and their application to curves with efficient endomorphisms"
     authors:
       - "Diego F. Aranha"
@@ -109,18 +86,25 @@ sources:
     id: "https://eprint.iacr.org/2026/2667"
     type: "paper"
     location: "IACR Cryptology ePrint Archive 2026/2667 (November 2026), Sections 2, 3, 4, 6.1, and 7; Algorithm 1"
-    relationship: "other"
+    relationship: "adapts"
     note: >-
-      Primary target paper. Formalized across Theorems 1 (5M cross-product block
-      and 11M/10M complete addition, §2), 2 (2S+3M 3-isogeny psi_b and 4S+6M
-      complete tripling, §3), 3 (complete omega and tau = 1 - omega maps and
-      Horner base-3 Algorithm 1, §§3–4), 7 (width-3 C_3 bijection and tau-NAF
-      uniqueness, §4, extended with original analytic bounds), 8 (constant-time
-      TWREG base-tau^3 recoding, §7, extended with an original contraction proof
-      certifying 54 + 1 digits across 4 curves), and 10 (imaginary Toom-3 §6.1
-      and cyclotomic cubing §7, clarified with the necessary cubic Phi_6-norm
-      hypothesis and counterexample). Benchmarks, RELIC/libsecp256k1 C code, and
-      dudect side-channel timing measurements are not formalized.
+      Primary source adapted across Theorems 1, 2, 3, 7, 8, and 10:
+      Theorem 1 adapts §2's 5M cross-product block into algebraically correct
+      complete addition formulas (`completeAdd5M`, `completeMixedAdd5M`) without
+      formalizing optimized 11M/10M multiplication schedules; Theorem 2
+      formalizes §3's 3-isogeny psi_b, tripling, and complete doubling;
+      Theorem 3 formalizes §§3-4's complete omega/tau maps and Horner base-3
+      Algorithm 1; Theorem 7 formalizes §4's C_3 bijection and width-3 tau-NAF
+      existence/uniqueness (first 4 conjuncts) and adds an analytic upper bound
+      plus lower-bound family (last 2 conjuncts, optimality open, priority
+      relative to prior literature unknown); Theorem 8 formalizes §7's D_reg
+      pairings and TWREG step (conjuncts 1-3) and adds contraction and 54 + 1
+      fixed-step certification under `3 ∤ alpha.1` across 4 curves (conjuncts
+      4-5, without constant-time execution-model proof); Theorem 10 formalizes
+      §6.1's imaginary Toom-3 matrices (conjunct 1) and §7's cyclotomic
+      coefficient cubing identity (conjunct 2, taking the cubic norm hypothesis
+      explicitly) and adds the integer counterexample showing the three
+      equations alone do not imply the identity (conjunct 3).
     author_endorsement: "not-contacted"
   - title: "Complete addition formulas for prime order elliptic curves"
     authors:
@@ -129,13 +113,47 @@ sources:
       - "Lejla Batina"
     id: "doi:10.1007/978-3-662-49890-3_16"
     type: "paper"
-    location: "EUROCRYPT 2016, LNCS 9665, pp. 403–428 (Cryptology ePrint 2015/1060); formalized in Theorem 1 (J0CompleteGLV.cross_product_5m_block_and_complete_add)"
-    relationship: "other"
+    location: "EUROCRYPT 2016, LNCS 9665, pp. 403-428 (Cryptology ePrint 2015/1060); Theorem 1 (J0CompleteGLV.cross_product_5m_block_and_complete_add)"
+    relationship: "adapts"
     note: >-
       Introduced the 12M homogeneous and 11M mixed complete short Weierstrass
-      addition formulas for curves without rational 2-torsion. Theorem 1
-      formalizes their complete addition law with Aranha–Barreto's 5M
-      cross-product block substitution reducing the cost to 11M / 10M.
+      addition formulas for curves without rational 2-torsion. Theorem 1 adapts
+      these formulas with Aranha-Barreto's 5M cross-product block as
+      algebraically correct complete projective formulas (`completeAdd5M`,
+      `completeMixedAdd5M`); optimized 11M/10M instruction schedules are not
+      formalized.
+    author_endorsement: "not-contacted"
+  - title: "Optimality of the Width-w Non-adjacent Form: General Characterisation and the Case of Imaginary Quadratic Bases"
+    authors:
+      - "Clemens Heuberger"
+      - "Daniel Krenn"
+    id: "https://arxiv.org/abs/1110.0966"
+    type: "paper"
+    location: "Journal de Theorie des Nombres de Bordeaux 25(2), 353-386 (2013)"
+    relationship: "background"
+    note: >-
+      Established width-w non-adjacent form expansion theory for imaginary
+      quadratic bases. Serves as background prior art for Theorems 6, 7, and 8;
+      priority of the specific Eisenstein tau-NAF bounds (width-2 Theorem 6 and
+      width-3 Theorem 7 last two conjuncts) relative to Heuberger-Krenn and
+      related literature is unknown where not resolved by direct comparison.
+    author_endorsement: "not-contacted"
+  - title: "libsecp256k1: Optimized C library for ECDSA signatures and key operations on curve secp256k1 (secp256k1_scalar_split_lambda)"
+    authors:
+      - "Pieter Wuille"
+      - "libsecp256k1 Contributors"
+    id: "https://github.com/bitcoin-core/secp256k1"
+    type: "other"
+    location: "src/scalar_impl.h (`secp256k1_scalar_split_lambda`)"
+    relationship: "background"
+    note: >-
+      Prior source supplying both the 384-bit fixed-point split algorithm and
+      the existing mathematical argument showing both signed components satisfy
+      |k1|, |k2| < 2^128. Theorem 5 separately credits that existing guarantee
+      while providing a machine-checked Lean 4 certification across all
+      0 <= k < secp256k1_r, tighter certified upper bounds (0.635386 * 2^128
+      and 0.540607 * 2^128), and a comparison of certified upper bounds against
+      Theorem 4's hexagonal l_inf bound.
     author_endorsement: "not-contacted"
   - title: "Faster pairing computations on curves with high-degree twists"
     authors:
@@ -144,11 +162,11 @@ sources:
       - "Michael Naehrig"
     id: "doi:10.1007/978-3-642-13013-7_14"
     type: "paper"
-    location: "PKC 2010, LNCS 6056, pp. 224–242 (Cryptology ePrint 2009/615)"
+    location: "PKC 2010, LNCS 6056, pp. 224-242 (Cryptology ePrint 2009/615)"
     relationship: "background"
     note: >-
       Background for projective doubling formulas on j = 0 elliptic curves
-      y^2 = x^3 + b (formalized in complete 4M+4S form in Theorem 2).
+      y^2 = x^3 + b (formalized in complete algebraic form in Theorem 2).
     author_endorsement: "not-contacted"
   - title: "Faster point multiplication on elliptic curves with efficient endomorphisms"
     authors:
@@ -157,11 +175,13 @@ sources:
       - "Scott A. Vanstone"
     id: "doi:10.1007/3-540-44647-8_11"
     type: "paper"
-    location: "CRYPTO 2001, LNCS 2139, pp. 190–200"
+    location: "CRYPTO 2001, LNCS 2139, pp. 190-200"
     relationship: "background"
     note: >-
       Introduced the GLV endomorphism scalar decomposition method (background
-      for Theorems 3, 4, 5, and 9).
+      for Theorems 3, 4, 5, and 9). Priority of Theorem 4's explicit four-corner
+      proof of the floor((x+y)/2) bound relative to prior GLV lattice analyses
+      is unknown where not established by direct literature comparison.
     author_endorsement: "not-contacted"
   - title: "On efficient computations of y^2 = x^3 + b / F_p for primes p = 1 (mod 3)"
     authors:
@@ -223,18 +243,15 @@ classification:
 status:
   scope: >-
     Complete, sorry-free formalization of all ten compared theorems in Lean
-    4.35.0 + Mathlib: three formalize complete algebraic formulas and Horner
-    evaluation from ePrint 2026/2667 (and RCB/CLN) (Theorems 1–3), three
-    combine ePrint 2026/2667 algorithms/identities with original bounds,
-    certifications, or necessity clarifications (Theorems 7, 8, and 10), and
-    four are original theorems (Theorems 4, 5, 6, and 9).
-    Not formalized: C/assembly implementations in RELIC or libsecp256k1,
-    operation-count or cycle-count benchmarks, dudect statistical timing tests,
-    primality of bls12_381_p, pallas_p, or vesta_p (Theorem 9 certifies
-    Nat.Prime for secp256k1_p, secp256k1_r, and bls12_381_r, plus non-cube -b
-    and CM beta/lambda congruence checks on all four curves), and the full group
-    order identity |E(F_p)| = secp256k1_r (Theorem 9 proves secp256k1_r * G = 0
-    and secp256k1_r | |E_7(F_p)| via GLV-ECPP without proving the Hasse bound).
+    4.35.0 + Mathlib (source-based provenance): Theorems 1-3 formalize and
+    adapt algebraic complete formulas and Horner evaluation from ePrint
+    2026/2667 (and RCB/CLN); Theorems 7, 8, and 10 combine ePrint 2026/2667
+    algorithms/identities with new bounds, contraction certifications, or
+    hypothesis clarifications; and Theorems 4, 5, 6, and 9 prove GLV lattice
+    bounds, libsecp256k1 split certifications (crediting Wuille et al.'s
+    existing < 2^128 argument separately), width-2 tau-NAF bounds, and
+    kernel-checked curve primality/parameter checks. Where literature comparison
+    does not establish priority, priority is marked unknown.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -341,34 +358,53 @@ automation:
 fidelity:
   divergences: >-
     (1) Theorem 1 (`cross_product_5m_block_and_complete_add`) proves algebraic
-    completeness of the 11M homogeneous and 10M mixed formulas over any field
-    K (char(K) != 2, 3) where x^3 + a x + b has no root in K, rather than
-    counting CPU multiplication instructions or formalizing C/assembly
-    implementations in libsecp256k1 or RELIC.
+    completeness of `completeAdd5M` and `completeMixedAdd5M` (built using
+    Aranha-Barreto's 5M cross-product block) over any field K (char(K) != 2, 3)
+    where x^3 + a x + b has no root in K. Because the Lean definitions write
+    out the six direct cross terms `t0..t5` (14 multiplications before curve
+    parameter products), optimized 11M/10M multiplication schedules and C/asm
+    implementations are not formalized.
     (2) Theorem 2 (`complete_3isogeny_tripling_and_doubling_j0`) proves
-    completeness of the 2S+3M 3-isogeny, 4S+6M tripling, and 4M+4S doubling for
-    all b != 0 over any field of characteristic != 2, 3 (strictly more general
-    than prime fields with p = 1 mod 3).
-    (3) Theorem 8 (`twreg_constant_time_fixed_length`) formalizes the exact
-    deterministic base-tau^3 TWREG recoding algorithm and proves its fixed-length
-    contraction bound (54 regular digits + 1 top unit for all N(alpha) <= r
-    with 3 not dividing alpha.1 across secp256k1, BLS12-381, Pallas, and
-    Vesta); hardware side-channel measurements (dudect) and constant-time C
-    memory-access implementations are not formalized.
-    (4) Theorem 9 (`j0_curves_certified_parameters`) proves `Nat.Prime` inside
-    the Lean kernel for `secp256k1_p`, `secp256k1_r`, and `bls12_381_r`, plus
-    `forall x : ZMod secp256k1_p, x^3 + 7 != 0`, projective
-    `secp256k1_lam • G = ω(G)`, and `secp256k1_r • G = 0`, together with
-    `p % 3 = 1`, non-cube `-b`, `β^2 + β + 1 ≡ 0 (mod p)`, and
-    `λ^2 + λ + 1 ≡ 0 (mod r)` on all four curves. Primality of `bls12_381_p`,
-    `pallas_p`, and `vesta_p` and the full curve group order equality
-    `|E(F_p)| = secp256k1_r` are not formalized.
-    (5) Theorem 10 (`imaginary_toom3_and_cyclotomic_cubing`) explicitly includes
-    the cubic Phi_6-norm hypothesis `A^3 + z B^3 + z^2 C^3 - 3 z A B C = 1`
-    alongside the three unitary-torus equations from `a * conj(a) = 1`, and
-    formally proves via the counterexample `(A, B, C, z) = (-1, 0, 0, 1)` over
-    `ℤ` (with `conj = id`) that the three unitary-torus equations stated in
-    ePrint 2026/2667 §7 do not alone imply the cyclotomic cubing identity.
+    algebraic completeness of `psi3Iso`, `completeTripleJ0`, and
+    `completeDoubleJ0` for all b != 0 over any field of characteristic != 2, 3;
+    hardware operation schedules are not formalized.
+    (3) Theorem 4 (`glv_hexagonal_linf_covering_radius`) requires both congruences
+    x - y * lam ≡ 0 (mod r) and lam^2 + lam + 1 ≡ 0 (mod r) for integers
+    x, y > 0 with r = x^2 + xy + y^2.
+    (4) Theorem 5 (`libsecp256k1_split_lambda_certified`) certifies in Lean
+    `libsecp256k1`'s fixed-point split (crediting Wuille et al.'s existing
+    < 2^128 argument separately) and compares certified upper bounds against
+    hexagonal splitting (~14.9% lower certified upper bound, not an actual
+    worst-case reduction).
+    (5) Theorem 7 (`eisenstein_tau_naf_w3_existence_and_bound`) establishes an
+    analytic upper bound (~log_3 N + 2.8152) and a lower-bound family exceeding
+    log_3 N + 2.71; optimality / exact supremum is open.
+    (6) Theorem 8 (`twreg_constant_time_fixed_length`) formalizes the
+    deterministic base-tau^3 TWREG recoding algorithm and proves algebraic
+    reconstruction plus the 54-step + top-unit guarantee for inputs with
+    3 ∤ alpha.1 and N(alpha) <= r across secp256k1, BLS12-381, Pallas, and
+    Vesta. Constant-time execution is not formalized (`twregDigit` uses a
+    first-match `List.find?` search whose stopping index can depend on the
+    input; constant-time guarantees require an implementation and execution
+    model proof).
+    (7) Theorem 9 (`j0_curves_certified_parameters`) proves `Nat.Prime` inside
+    the Lean kernel only for `secp256k1_r`, `bls12_381_r`, and `secp256k1_p`,
+    plus `forall x : ZMod secp256k1_p, x^3 + 7 != 0`, projective
+    `secp256k1_lam • G = ω(G)`, and `secp256k1_r • G = 0`. For `bls12_381_p`,
+    `pallas_p`, and `vesta_p`, primality is outside scope, so the checked
+    modular exponentiation `(p - b)^((p - 1)/3) % p != 1` implies field-theoretic
+    non-cubeness only conditionally on separate proofs of primality; full
+    curve order `|E(F_p)| = secp256k1_r` is also not formalized.
+    (8) Theorem 10 (`imaginary_toom3_and_cyclotomic_cubing`) checks a
+    coefficient identity for an arbitrary ring endomorphism `conj : R ->+* R`
+    taking the three equations together with the cubic norm equation
+    `A^3 + z B^3 + z^2 C^3 - 3 z A B C = 1` as hypotheses, and proves via the
+    integer witness `(A, B, C, z) = (-1, 0, 0, 1)` with `conj = id` that the
+    three equations alone do not imply the cubing identity. In the extension-field
+    setting `s^3 = z`, sending `s ↦ -s` respects `s^3 = z` only when
+    `conj(z) = -z` and `conj` is an involution (which fails for `conj = id`,
+    `z = 1`), so a unitary-group interpretation requires specifying a compatible
+    involution and justifying any counterexample in that setting separately.
 
 review:
   status: "agent-reviewed"
@@ -388,43 +424,43 @@ review:
 alignment:
   namespace: "J0CompleteGLV"
   statements:
-    - source: "Formalizes ePrint 2026/2667 §2 (5M Cross-Product Block) and RCB 2016 Complete 11M/10M Short Weierstrass Addition"
+    - source: "Adapts ePrint 2026/2667 §2 (5M Cross-Product Block) and RCB 2016 Complete Addition into Algebraically Complete Short Weierstrass Formulas"
       lean: "J0CompleteGLV.cross_product_5m_block_and_complete_add"
       module: "Solution"
       status: "proved"
-    - source: "Formalizes ePrint 2026/2667 §3 (Complete 2S+3M 3-Isogeny and 4S+6M Tripling) and 4M+4S Complete Doubling on All j = 0 Curves"
+    - source: "Formalizes ePrint 2026/2667 §3 (3-Isogeny and Tripling) and Complete Doubling on All j = 0 Curves"
       lean: "J0CompleteGLV.complete_3isogeny_tripling_and_doubling_j0"
       module: "Solution"
       status: "proved"
-    - source: "Formalizes ePrint 2026/2667 §§3–4 (Complete omega and tau = 1 - omega Maps and Horner Base-3 Algorithm 1)"
+    - source: "Formalizes ePrint 2026/2667 §§3-4 (Complete omega and tau = 1 - omega Maps and Horner Base-3 Algorithm 1)"
       lean: "J0CompleteGLV.complete_tau_map_and_horner_eval"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 4 (Universal GLV Hexagonal l_inf Covering Radius floor((x+y)/2) and Unconditional Exact Tightness)"
+    - source: "Universal GLV Hexagonal l_inf Covering Radius floor((x+y)/2) and Tightness under x - y*lam ≡ 0 and lam^2 + lam + 1 ≡ 0 (mod r)"
       lean: "J0CompleteGLV.glv_hexagonal_linf_covering_radius"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 5 (Certified Zero-Overflow libsecp256k1 384-Bit Babai Split and 4-Curve Hexagonal Bounds with Pallas/Vesta sqrt(r/3) Saturation)"
+    - source: "Lean Certification of libsecp256k1 384-Bit Babai Split (Separately Crediting Existing < 2^128 Argument), Certified Bound Comparison, and 4-Curve Hexagonal Bounds"
       lean: "J0CompleteGLV.libsecp256k1_split_lambda_certified"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 6 (Width-2 Eisenstein tau-NAF Uniqueness, Sharp Bound 3^(L-1) < 4N, and Exact Supremum 1 + log_3 4)"
+    - source: "Width-2 Eisenstein tau-NAF Uniqueness, Strict Bound 3^(L-1) < 4N, and Supremum 1 + log_3 4"
       lean: "J0CompleteGLV.eisenstein_tau_naf_w2_sharp_minimax"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 7 (Formalizes ePrint 2026/2667 §4 Width-3 tau-NAF Bijection & Uniqueness + Original Analytic Length Bound & Lower-Bound Family > log_3 N + 2.71)"
+    - source: "Theorem 7 (Formalizes ePrint 2026/2667 §4 Width-3 tau-NAF Bijection & Uniqueness + Analytic Length Bound & Lower-Bound Family > log_3 N + 2.71; Optimality Open)"
       lean: "J0CompleteGLV.eisenstein_tau_naf_w3_existence_and_bound"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 8 (Formalizes ePrint 2026/2667 §7 Constant-Time TWREG Base-tau^3 Recoding + Original Contraction Theorem Certifying 54 + 1 Digits on 4 Curves)"
+    - source: "Theorem 8 (Formalizes ePrint 2026/2667 §7 TWREG Base-tau^3 Recoding + Contraction Guaranteeing 54 + 1 Steps under 3 ∤ alpha.1 on 4 Curves)"
       lean: "J0CompleteGLV.twreg_constant_time_fixed_length"
       module: "Solution"
       status: "proved"
-    - source: "Original Theorem 9 (Pure-Kernel Pocklington & One-Step 128-Bit GLV-ECPP Nat.Prime Proofs, Non-Cube -b, and Projective lam * G = omega(G) on secp256k1)"
+    - source: "Pure-Kernel Pocklington & One-Step 128-Bit GLV-ECPP Nat.Prime Proofs (secp256k1_p/r, bls12_381_r), Modular -b Checks (Conditional on Primality for BLS12-381/Pallas/Vesta), and Projective lam * G = omega(G)"
       lean: "J0CompleteGLV.j0_curves_certified_parameters"
       module: "Solution"
       status: "proved"
-    - source: "Theorem 10 (Formalizes ePrint 2026/2667 §§6.1, 7 Imaginary Toom-3 & Cyclotomic Cubing + Original Counterexample Proving Cubic Phi_6-Norm Necessity)"
+    - source: "Theorem 10 (Formalizes ePrint 2026/2667 §6.1 Imaginary Toom-3 & §7 Cyclotomic Coefficient Cubing Identity + Integer Counterexample to Implication from the Three Equations Alone)"
       lean: "J0CompleteGLV.imaginary_toom3_and_cyclotomic_cubing"
       module: "Solution"
       status: "proved"
